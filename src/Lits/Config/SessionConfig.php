@@ -11,7 +11,7 @@ use function Safe\base64_decode;
 
 final class SessionConfig extends Config
 {
-    public const MINIMUM_BITS = 32;
+    public const int MINIMUM_BITS = 32;
 
     public int $expires = 3600;
     public string $key = '';

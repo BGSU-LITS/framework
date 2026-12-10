@@ -26,6 +26,7 @@ abstract class Command
     /** @var array<string, string> */
     protected array $data = [];
 
+    /** @throws FailedCommandException */
     final protected function process(): bool
     {
         $this->getopt->set(GetOpt::SETTING_STRICT_OPTIONS, true);
@@ -54,8 +55,15 @@ abstract class Command
         $this->getopt = $service->getopt;
     }
 
+    /** @throws FailedCommandException */
     public static function output(string $data): void
     {
+        if (\PHP_SAPI !== 'cli') {
+            throw new FailedCommandException(
+                'The command was not accessed via CLI',
+            );
+        }
+
         echo $data;
 
         try {

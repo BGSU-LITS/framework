@@ -201,7 +201,7 @@ return function (Framework $framework): void {
             assert($settings['session'] instanceof SessionConfig);
             assert($settings['session']->expires > 0);
 
-            return (new SessionConfiguration($configuration))
+            return SessionConfiguration::fromJwtConfiguration($configuration)
                 ->withClock(SystemClock::fromSystemTimezone())
                 ->withCookie(
                     SetCookie::create('__Host-lits-session')

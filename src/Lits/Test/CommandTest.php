@@ -42,15 +42,15 @@ final class CommandTest extends TestCase
     {
         ob_start();
         $this->framework->app()->run();
-        self::assertEquals('test', ob_get_clean());
+        self::assertSame('test', ob_get_clean());
     }
 
     public function testCanCheckForCommands(): void
     {
         /** @psalm-suppress PossiblyUndefinedArrayOffset */
-        self::assertEquals('GET', $_SERVER['REQUEST_METHOD']);
+        self::assertSame('GET', $_SERVER['REQUEST_METHOD']);
 
         /** @psalm-suppress PossiblyUndefinedArrayOffset */
-        self::assertEquals('/route', $_SERVER['REQUEST_URI']);
+        self::assertSame('/route', $_SERVER['REQUEST_URI']);
     }
 }

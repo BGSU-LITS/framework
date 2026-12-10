@@ -47,20 +47,20 @@ final class ActionTest extends TestCase
     {
         ob_start();
         $this->framework->app()->run();
-        self::assertEquals('test', ob_get_clean());
+        self::assertSame('test', ob_get_clean());
     }
 
     public function testCanCheckForProxies(): void
     {
         /** @psalm-suppress PossiblyUndefinedArrayOffset */
-        self::assertEquals('https', $_SERVER['REQUEST_SCHEME']);
+        self::assertSame('https', $_SERVER['REQUEST_SCHEME']);
 
         /** @psalm-suppress PossiblyUndefinedArrayOffset */
-        self::assertEquals('443', $_SERVER['SERVER_PORT']);
+        self::assertSame('443', $_SERVER['SERVER_PORT']);
     }
 
     public function testCanFindBasePath(): void
     {
-        self::assertEquals('/test', $this->framework->app()->getBasePath());
+        self::assertSame('/test', $this->framework->app()->getBasePath());
     }
 }
